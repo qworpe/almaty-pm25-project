@@ -10,6 +10,8 @@ Can recent citywide PM₂.₅ history improve a next-day forecast over carrying 
 
 MAE is in µg/m³. The overall comparison covers 731 of 731 calendar dates. Winter covers 181 dates in December–February. No winter day exceeded the frozen 168.86 µg/m³ high-event threshold, so winter high-event MAE is undefined. On the 20 most polluted winter days, Ridge (history) underpredicted 19 of 20 and persistence underpredicted 16 of 20.
 
+For urban environmental monitoring, forecasts based on recent citywide aggregates provide a baseline for anticipating high-pollution days. Temperature inversions and weak winds can reduce dispersion. An autoregressive model without these predictors can miss abrupt increases until they appear in its lagged inputs. Changes in which stations report can also shift the citywide series, making station-level records and weather forecasts available at issuance important for evaluating peak forecast reliability.
+
 ## Data and evaluation
 
 The experiment uses a pinned archive of daily citywide PM₂.₅ from AirData.kz. The development period runs from 2017-03-22 through 2023-12-31 and includes 3 missing calendar dates. Each scored target requires the preceding 7 complete calendar days. The retrospective evaluation assumes the prior day's completed aggregate was available at the local forecast origin. The archive has no historical release timestamps or revisions by forecast origin.

@@ -1,15 +1,15 @@
 # Decision log
 
-The entries below are proposals recorded before M0. Review decisions that depend on the data after the relevant audit. Add a dated entry when a decision changes, including evidence and its effect on earlier results.
+The initial design proposals precede the milestone decisions. Subsequent decisions record the evidence available at each review and its implications for earlier results.
 
 | Milestone | Proposed decision | Reason | Alternative considered |
 |---|---|---|---|
 | M0 | Use the daily AirData.kz city aggregate and pin the verified archive. | It matches the city-level research question and can be reproduced from a recorded revision and checksum. | A station-level study would need verified station histories and a different scope. |
-| M0 | Use completed day `t` subject to evidence of publication timing. | The question assumes today's aggregate is known. | An earlier cutoff using data through `t-1` changes the available inputs and requires an owner decision if timing fails. |
+| M0 | Use completed day `t` subject to evidence of publication timing. | The question assumes today's aggregate is known. | An earlier cutoff using data through `t-1` changes the available inputs and requires a review of the forecast information set if the timing assumption fails. |
 | M1 | Split by target date and reserve 2024–2025. | Rolling historical forecasts approximate the order in which information becomes available. | Random cross-validation can train on future labels relative to a forecast. |
 | M1 | Use weekly seasonal naive and common complete seven-day PM2.5 input support. | Weekly recurrence uses the same time window as the other history forecasts and shared support makes comparisons paired. | Annual seasonal naive requires older dates and more exclusions. Per-model date sets can confound comparisons. |
 | M2–M3 | Use ridge followed by histogram gradient boosting, with a fixed CPU grid. | The model families expose interpretable linear gains and test modest nonlinear interactions. | LightGBM adds a dependency. Deep learning adds complexity outside current scope. |
-| M3 | Make weather an explicit owner-approved experiment after checking availability. | Archived observed weather can arrive after issuance and falsely improve results. | Plugging realized next-day weather into the primary models would change the information set. |
+| M3 | Review weather availability before approving a separate experiment. | Archived observed weather can arrive after issuance and falsely improve results. | Plugging realized next-day weather into the primary models would change the information set. |
 | M4 | Pair a WHO reference exceedance with a development winter quantile and stable-count diagnostics. | Each threshold answers a distinct question. Count diagnostics test sensitivity to one observable marker of network change. | Selecting a threshold from holdout results biases evaluation. Treating counts as a complete record of station membership overstates their meaning. |
 | M5 | Generate a static historical demo. | A date selector and precomputed predictions cover the presentation needs with no app framework or live model. | Streamlit or Gradio adds runtime setup for the same historical view. |
 
@@ -34,7 +34,7 @@ The entries below are proposals recorded before M0. Review decisions that depend
 
 | Decision | Reason | Alternative considered |
 |---|---|---|
-| Use scikit-learn Ridge with the SVD solver and fold-local preprocessing. | The owner approved scikit-learn. SVD yields deterministic fits and handles correlated lags and redundant weekday indicators. | Stochastic optimization would add seed-sensitive behavior and solver settings to a small linear problem. |
+| Use scikit-learn Ridge with the SVD solver and fold-local preprocessing. | SVD yields deterministic fits and handles correlated lags and redundant weekday indicators. | Stochastic optimization would add seed-sensitive behavior and solver settings to a small linear problem. |
 | Select alpha independently for each of the four feature sets by pooled development MAE. | Identical scoring dates allow feature comparisons, while independent tuning allows each feature set to use suitable regularization. | Requiring one alpha for all feature sets would make feature effects depend on a regularization choice made for a different design matrix. |
 | Carry the history-only ridge forward as the lowest-MAE M2 variant. | It improved pooled development MAE over persistence. Additional calendar and station features did not improve pooled MAE. All variants missed the sparse winter exceedances, so the comparison remains open for M3 and the holdout. | Choosing a variant from winter exceedance recall alone would tie every M2 variant at zero on three events. |
 
@@ -69,6 +69,6 @@ The entries below are proposals recorded before M0. Review decisions that depend
 
 | Decision | Reason |
 |---|---|
-| Verify the reconstructed protocol against the approved file before publishing results. | A mismatch requires owner review before holdout scoring. The reproduction command leaves the approved configuration file untouched. |
+| Verify the reconstructed protocol against the approved file before publishing results. | A mismatch requires research protocol review before holdout scoring. The reproduction command leaves the approved configuration file untouched. |
 | Keep artifact hashes separate from execution metadata. | The recorded timings and checkout details describe a particular run. The artifact hashes identify the reproducible outputs. |
 | Keep the pinned archive and observation-level artifacts local. | The publisher requires attribution and lists upstream terms. The direct WAQI and KazHydroMet terms checks remain unavailable in the execution environment. |

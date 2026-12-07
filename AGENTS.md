@@ -1,5 +1,7 @@
 # Project guide
 
+This file defines the engineering constraints and verification protocol for AI-assisted development. Automated tests validate changes to the pipeline, and numerical claims are regenerated under `configs/frozen.toml` and checked for deterministic reproducibility.
+
 Forecasting next-day PM2.5 in Almaty, with focus on winter pollution spikes. This non-commercial portfolio project tests whether seven days of PM2.5 history, calendar information, station counts and, subject to approval, weather available at issuance improve on simple baselines. It uses expanding-window validation and reserves target dates in 2024–2025 for final evaluation.
 
 ## Commands
@@ -22,17 +24,15 @@ Run from the repository root. The reproduction command regenerates the complete 
 
 ## Global rules
 
-1. Read `AGENTS.md` first, then read only the documents needed for the current task.
-2. Work on one milestone at a time. At its end, run the acceptance checks, update `docs/PROGRESS.md`, `docs/LEARNING.md` and `docs/DECISIONS.md`, make a Git commit, stop and report to the owner.
-3. Evaluate the simple baselines before building more complex models.
-4. Define time-ordered splits before fitting or constructing features. Use only information available at the forecast origin when constructing each row.
-5. Generate every quantitative claim in the README and report with a repository script. Never invent or manually enter metrics or data facts.
-6. Fix the random seed and store settings in configuration files.
-7. Ask the owner before adding dependencies or data sources or changing the scope.
-8. If the data contradict the plan, report the discrepancy and propose options. Do not guess.
-9. Use notebooks for exploration only. Keep reusable logic in `src/`.
-10. Explain completed work to the owner in plain Russian after each milestone.
-11. Write repository content in English, including prose, code identifiers, comments, docstrings, chart labels, demo text and commit messages.
+- Read `AGENTS.md` first, then read only the documents needed for the current task.
+- Work on one milestone at a time. At its end, run the acceptance checks, update `docs/PROGRESS.md`, `docs/LEARNING.md` and `docs/DECISIONS.md`. Record the verification results.
+- Evaluate the simple baselines before building more complex models.
+- Define time-ordered splits before fitting or constructing features. Use only information available at the forecast origin when constructing each row.
+- Generate every quantitative claim in the README and report with a repository script. Never invent or manually enter metrics or data facts.
+- Fix the random seed and store settings in configuration files.
+- Obtain approval from the project author before adding dependencies or data sources or changing the research scope.
+- If the data contradict the plan, report the discrepancy and propose options. Do not guess.
+- Use notebooks for exploration only. Keep reusable logic in `src/`.
 
 ## Document index
 

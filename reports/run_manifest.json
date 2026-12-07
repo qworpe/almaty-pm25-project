@@ -31,7 +31,7 @@
     },
     "artifacts": {
       "README.md": {
-        "sha256": "75f39ba3243d28872bbe0bd8cd2f7050d84976babf71de823a400205bb3291e3",
+        "sha256": "1d837fca16574f8607be50cc700789cc105a159ce80ccf93c99fe87481e5832b",
         "distribution": "tracked"
       },
       "reports/audit.json": {
@@ -71,11 +71,11 @@
         "distribution": "tracked"
       },
       "reports/holdout/cases/case_table.md": {
-        "sha256": "e73c4c925e4e1214fc4400156e3f1c3f2b6fb0f9b9f43a2fc99c3739d5f276b9",
+        "sha256": "cf6527c3b0847ab026023804ac90926fd9f3f031e35e26df2cf5a4c553e91817",
         "distribution": "local"
       },
       "reports/holdout/cases/panels.html": {
-        "sha256": "7ad24bfd1a5480b419060ce43a8d5ee56b5d7411bd415746da0f01447017da76",
+        "sha256": "fad32159a6852dfef71231939f4024bdbeb4db076e42d46671432fa46bccc709",
         "distribution": "local"
       },
       "reports/holdout/metrics.json": {
@@ -91,15 +91,15 @@
         "distribution": "local"
       },
       "reports/report.pdf": {
-        "sha256": "de133fa9b515ef081dca7ec0394ea7874b8961e3ba5f21817e5df71c52ec24e1",
+        "sha256": "33b4d166bfd33915583ced5f1d77b28e161e6cd40e3e6df12f6c9894a7d1dd8f",
         "distribution": "tracked"
       }
     }
   },
   "execution": {
     "git": {
-      "commit": null,
-      "tracked_files_clean": null
+      "commit": "40418f58c277fca8c0204a031551bc9cb63b8452",
+      "tracked_files_clean": false
     },
     "environment": {
       "python": "3.12.14",
@@ -135,11 +135,11 @@
       ]
     },
     "seconds": {
-      "verify_development_selection": 6.265,
-      "write_audit_and_development": 0.888,
-      "score_holdout": 0.405,
-      "build_publication": 0.044,
-      "total_before_manifest": 7.602
+      "verify_development_selection": 5.465,
+      "write_audit_and_development": 0.864,
+      "score_holdout": 0.393,
+      "build_publication": 0.038,
+      "total_before_manifest": 6.761
     }
   }
 }

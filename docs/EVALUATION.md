@@ -2,7 +2,7 @@
 
 ## Rolling origins and final holdout
 
-The owner approved a retrospective comparison on the pinned revised snapshot. At the local midnight beginning the target date, treat only observations dated through the previous day as available. The evaluation tests performance conditional on that assumption. Historical release times and exact values available at issuance remain unknown.
+The research protocol specifies a retrospective comparison on the pinned revised snapshot. At the local midnight beginning the target date, treat only observations dated through the previous day as available. The evaluation tests performance conditional on that assumption. Historical release times and exact values available at issuance remain unknown.
 
 - Split by target date using [Data](DATA.md). For each development fold, train on eligible rows before the validation block whose labels were available at its first forecast origin. Refit preprocessing and models from scratch per fold. Predict the block one day at a time using observed history through each origin and fixed fold parameters.
 - Evaluate every model and baseline on identical eligible target dates within each split. Publish date coverage, excluded dates and reasons, fold sizes and the configuration used. Pool predictions across dates for overall metrics. Include per-fold metrics to show variability.

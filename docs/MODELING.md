@@ -23,7 +23,7 @@ Use a one-day-ahead regression target, PM2.5 on local date `t+1` in µg/m³, iss
 2. In M2 fit `Ridge` in a scikit-learn pipeline, scaling numeric features with training-only statistics. Ridge gives an interpretable linear comparison while regularizing correlated lags. Search alpha over `0.1, 1, 10, 100` for each feature set using development folds.
 3. In M3 fit `HistGradientBoostingRegressor` with the same core features and scoring dates. It can model nonlinear interactions with a small CPU budget. Use squared-error loss and disable automatic early stopping so no random validation split is introduced. Start with `max_iter=200`, grid `learning_rate=0.05 or 0.1`, `max_leaf_nodes=7 or 15` and `min_samples_leaf=15 or 30`. Record failures and runtime.
 4. Select by pooled expanding-window development MAE. Break exact ties by lower development RMSE, then stronger ridge regularization or fewer tree leaves, then fixed configuration order. Freeze a primary model and strongest baseline by development MAE before opening the holdout. Keep all baselines and both model families in the final comparison. Freeze feature sets, preprocessing, event thresholds, date rules, grids and final-refit procedure.
-5. Deep learning requires an explicit owner request. LightGBM requires owner approval.
+5. Deep learning and the addition of LightGBM require explicit approval from the project author.
 
 M2 scores the selected ridge alpha for each variant on the same development folds used for selection. Use these scores to compare candidates during development. Use the reserved holdout for the final estimate. The [ridge metrics](../reports/development/ridge.csv) include fold and seasonal scores. The [selection artifact](../reports/development/ridge_selection.json) records the alpha grid, exact scoring dates and paired error deltas.
 
@@ -31,7 +31,7 @@ The selected boosting configuration and full grid are in the [selection artifact
 
 ## Weather gate
 
-Recommend go only if source terms, coverage and issue-time availability are documented and the owner approves the additional source. For example, use forecast vintages issued on or before the origin or only weather observations whose publication latency is established. Compare otherwise identical models with and without approved weather on shared dates and document missingness. Score actual next-day weather only if explicitly requested as an oracle upper-bound experiment and display it separately from deployable results.
+Approve an additional source only after documenting its usage terms, coverage and availability at issuance. For example, use forecast vintages issued on or before the origin or only weather observations whose publication latency is established. Compare otherwise identical models with and without approved weather on shared dates and document missingness. Score actual next-day weather only if explicitly requested as an oracle upper-bound experiment and display it separately from deployable results.
 
 
 The M3 review recorded no-go for weather in the frozen protocol. The relevant archive coverage, access limits and attribution are documented in [Data](DATA.md#optional-weather-source-review).

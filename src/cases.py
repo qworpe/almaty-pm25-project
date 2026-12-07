@@ -3,7 +3,7 @@
 from html import escape
 from math import ceil
 
-from src.analysis import signed_error, station_counts, winter_cases
+from src.analysis import signed_error, station_counts, winter_cases, winter_event
 from src.baselines import ScoredDay
 from src.data import DAY, calendar
 
@@ -77,9 +77,6 @@ def render_cases(days: list[ScoredDay], observations: dict, config: dict) -> tup
         "",
         f"{len(cases)} of {limit} requested cases available for `{primary}`.",
         "Ranking uses positive observed-minus-forecast error on DJF targets strictly above the frozen threshold.",
-        "",
-        "| Rank | Target | Observed (µg/m³) | Forecast (µg/m³) | Reference (µg/m³) | Underprediction (µg/m³) |",
-        "|---:|---|---:|---:|---:|---:|",
     ]
     panels = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Winter underprediction cases</title>',
@@ -91,6 +88,27 @@ def render_cases(days: list[ScoredDay], observations: dict, config: dict) -> tup
         '<p>The comparison assumes completed daily aggregates were available at issuance. '
         'Publication times and historical revisions are unverified.</p>',
     ]
+    if cases:
+        table.extend((
+            "",
+            "| Rank | Target | Observed (µg/m³) | Forecast (µg/m³) | Reference (µg/m³) | Underprediction (µg/m³) |",
+            "|---:|---|---:|---:|---:|---:|",
+        ))
+    else:
+        if any(winter_event(day) for day in days):
+            explanation = "The primary model had no positive underprediction among the observed winter exceedances."
+        else:
+            threshold = protocol["winter_quantile_ug_m3"]
+            explanation = f"No holdout winter day exceeded the frozen threshold of {threshold:.2f} µg/m³."
+        evidence = (
+            "The ranked worst-day comparison measures underprediction on the highest observed winter days "
+            "using the same dates for all models."
+        )
+        table.extend(("", explanation, "", f"{evidence} [Holdout metrics](../metrics.json)"))
+        panels.extend((
+            f"<p>{escape(explanation)}</p>",
+            f'<p>{escape(evidence)} <a href="../metrics.json">Holdout metrics</a></p>',
+        ))
     explanations = []
     for rank, day in enumerate(cases, 1):
         example = day.example

@@ -143,6 +143,8 @@ def render_documents(config: dict, audit: dict, development: dict, holdout: dict
         if row["season"] == "overall"
     }
     winter_threshold = fmt(protocol["winter_quantile_ug_m3"])
+    station_years = audit["station_history_through_holdout_end"]["by_year"]
+    case_interpretation = ""
     if support:
         winter_criteria = holdout["success_criteria"]["winter_high_event_mae"]
         winter_result = (
@@ -155,6 +157,20 @@ def render_documents(config: dict, audit: dict, development: dict, holdout: dict
             f"No winter day exceeded the frozen {winter_threshold} µg/m³ high-event threshold, "
             "so winter high-event MAE is undefined."
         )
+        if winter["n"]:
+            start_year = str(dates["first_validation_year"])
+            end_year = str(end.year)
+            start_median = station_years[start_year]["median"]
+            end_median = station_years[end_year]["median"]
+            case_interpretation = (
+                "The holdout winter maximum fell below the development upper-tail cutoff, "
+                "consistent with a lower observed upper tail in the holdout. Across the study period, "
+                f"the annual median reporting count fell from {start_median:g} in {start_year} "
+                f"to {end_median:g} in {end_year}. Changing station coverage can affect the city aggregate. "
+                "Attributing the shift to network changes would require station-level evidence. "
+                f"The {worst[primary]['n']} highest observed winter days therefore provide the primary "
+                "diagnostic of peak underprediction in this holdout."
+            )
     archive_start = audit["date_bounds"]["archive_first"]
     context = {
         "holdout_years": years, "primary_label": LABELS[primary],
@@ -181,7 +197,9 @@ def render_documents(config: dict, audit: dict, development: dict, holdout: dict
         "feature_maes": ", ".join(fmt(dev[model]["mae"]) for model in protocol["ridge_variants"]),
         "case_result": (
             f"The case rule selected {cases['selected']} of {cases['requested']} requested positive underpredictions."
+            if support else "The frozen case rule yields no qualifying panels."
         ),
+        "case_interpretation": case_interpretation,
         "network_known": network_known, "network_changes": network_changes,
         "stable_n": stable[primary, "overall"]["n"], "stable_winter_n": stable_primary_winter["n"],
         "stable_winter_primary": fmt(stable_primary_winter["mae"]),
@@ -190,7 +208,7 @@ def render_documents(config: dict, audit: dict, development: dict, holdout: dict
 
     def draw_figure(page, name):
         if name == "stations":
-            page.station_chart(audit["station_history_through_holdout_end"]["by_year"])
+            page.station_chart(station_years)
         elif name == "timeline":
             page.timeline(f"{archive_start} to {dates['development_end']}", f"{start} to {end}")
         elif name == "results":

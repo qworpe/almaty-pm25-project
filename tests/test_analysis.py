@@ -57,6 +57,11 @@ class HoldoutTests(unittest.TestCase):
         self.assertIsNone(winter["improved"])
         self.assertEqual(metrics["winter_case_coverage"]["selected"], 0)
         self.assertTrue(metrics["winter_periods"][0]["partial"])
+        table, panels = render_cases(days, self.observations, self.config)
+        self.assertIn("No holdout winter day exceeded the frozen threshold of 168.86 µg/m³.", table)
+        self.assertIn("ranked worst-day comparison", panels)
+        self.assertNotIn("| Rank |", table)
+        self.assertNotIn('id="case-1"', panels)
 
     def test_winter_ranking_and_panels(self):
         early, late, equality = calendar(date(2024, 1, 8), date(2024, 1, 10))

@@ -52,12 +52,15 @@ Errors on the highest winter days and on stable-count windows
 !worst
 Signed error is forecast minus observed. A negative mean indicates underprediction. The dates in this comparison are ranked by observed concentration and shared by every model.
 @ Frozen winter events and case panels
-$winter_result $case_result The local case table and panels are generated under reports/holdout/cases/.
+$winter_result $case_result
+$case_interpretation
+The local case table and panel output are generated under reports/holdout/cases/.
 @ Station-count sensitivity
 Of $winter_n scored winter days, $network_known had known counts at both origin and target, and $network_changes had a count change. Across the holdout, $stable_n dates had a known constant count throughout the history and target window, including $stable_winter_n winter dates. On these winter dates, MAE was $stable_winter_primary for the primary and $stable_winter_reference µg/m³ for persistence. The small stable-count winter subset limits the comparison.
-A constant count can hide changes in station identity. The aggregate series cannot identify a causal contribution of the reporting network to forecast errors.
+Station membership can change at constant counts. Estimating the effect on forecast errors requires station-level records.
 @source reports/holdout/metrics.json
 @source reports/holdout/network_sensitivity.csv
+@source reports/audit.json
 ===
 Limitations and next steps
 What the forecast comparison establishes
@@ -68,7 +71,7 @@ $winter_result The ranked highest-winter-day comparison still measures underpred
 @ Source and use
 AirData.kz provides the Almaty daily PM2.5 series under a CC BY-NC notice and upstream terms. The analysis is non-commercial. The PDF and repository summarize aggregate results. The historical date viewer and detailed cases are generated locally while upstream redistribution terms are being verified.
 @ Provenance and reproduction
-This document uses the generated audit, development comparison and holdout artifacts. Recreate the local viewer and report with the report command in the repository. The pinned archive revision is $source_revision.
+This document uses the generated audit, development comparison and holdout artifacts. Regenerate the local viewer and report using the reproducibility command in the repository. The pinned archive revision is $source_revision.
 @link Source license and attribution|$source_license
 @source docs/DATA.md
 @source docs/EVALUATION.md
