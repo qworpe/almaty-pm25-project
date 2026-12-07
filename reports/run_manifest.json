@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "reproduction": {
+    "source": {
+      "revision": "d1289a2c4b522677a9412add917ceb8e2e0a3310",
+      "pinned_url": "https://raw.githubusercontent.com/qazybekb/AirDatakz-OpenData/d1289a2c4b522677a9412add917ceb8e2e0a3310/almaty/daily/pm25.csv.gz",
+      "sha256": "3e778d780c64180ca32cf8583f8b42812ad46cb5fab2446bc7e8b196b1be132b",
+      "license_url": "https://github.com/qazybekb/AirDatakz-OpenData/blob/d1289a2c4b522677a9412add917ceb8e2e0a3310/README.md#license"
+    },
+    "inputs": {
+      "configs/project.toml": "448ce9b01459f147623bb1f0d288af48bc395c2c1a606a19ecd36dde80f5f378",
+      "configs/frozen.toml": "9102718c92d68fa08d43b8bed137177528ff7cfd5f5cc4dee87ccac173b0be04",
+      "requirements.lock": "88fab7ac805fe6d6be3b1b613efa670413f157b68abe84e3053f4b438108eab4"
+    },
+    "selection": {
+      "primary_model": "ridge_history",
+      "reference_baseline": "persistence",
+      "winter_quantile_ug_m3": 168.85999999999996,
+      "ridge_alphas": {
+        "ridge_today": 0.1,
+        "ridge_history": 0.1,
+        "ridge_calendar": 100.0,
+        "ridge_stations": 100.0
+      },
+      "boosting_settings": {
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 15
+      }
+    },
+    "artifacts": {
+      "README.md": {
+        "sha256": "75f39ba3243d28872bbe0bd8cd2f7050d84976babf71de823a400205bb3291e3",
+        "distribution": "tracked"
+      },
+      "reports/audit.json": {
+        "sha256": "c22a6adc48f097a2a7d0a57527cfb1f2111b5d3015b8f8bc21bda6551ec9b5b6",
+        "distribution": "local"
+      },
+      "reports/audit.md": {
+        "sha256": "e094294ab96d7fc2ede39344923b32562ad4f26eb77c1da1d0fab9442864d1fe",
+        "distribution": "local"
+      },
+      "reports/demo/index.html": {
+        "sha256": "9b8726e89421e3abf32796d3be7e669350575818789e35ec1744308564411616",
+        "distribution": "local"
+      },
+      "reports/development/baseline_coverage.json": {
+        "sha256": "cbc82befc9d7a452ffdf97f48fee8d1553c75511ae7103b3a7ef94425357feeb",
+        "distribution": "tracked"
+      },
+      "reports/development/baselines.csv": {
+        "sha256": "80fb651537d97c9b67da4440e75b69a15e46602c575e85eee49b55d4f876f58e",
+        "distribution": "tracked"
+      },
+      "reports/development/boosting.csv": {
+        "sha256": "86c6847daaedc2bb9bfe184be989354978857d66f706ccd481d69fb818a20a0b",
+        "distribution": "tracked"
+      },
+      "reports/development/model_selection.json": {
+        "sha256": "d8de25f0d0a13c497cdf8ecb5253b0ba43c7174e6c148cc1d707a374f0509b17",
+        "distribution": "tracked"
+      },
+      "reports/development/ridge.csv": {
+        "sha256": "3a09d4cb96169d8b585efcdf7bbf611c4e41150f32a03309318ac453fe06ce60",
+        "distribution": "tracked"
+      },
+      "reports/development/ridge_selection.json": {
+        "sha256": "6e33a54069c2466c9c623462092e2124f1a920631a6352bce95b84a960fc1787",
+        "distribution": "tracked"
+      },
+      "reports/holdout/cases/case_table.md": {
+        "sha256": "e73c4c925e4e1214fc4400156e3f1c3f2b6fb0f9b9f43a2fc99c3739d5f276b9",
+        "distribution": "local"
+      },
+      "reports/holdout/cases/panels.html": {
+        "sha256": "7ad24bfd1a5480b419060ce43a8d5ee56b5d7411bd415746da0f01447017da76",
+        "distribution": "local"
+      },
+      "reports/holdout/metrics.json": {
+        "sha256": "56cc995eacf4f15dbc8ca9dd7d0a87f2b1b1571de95d2a56f6d6e6ad451c55e9",
+        "distribution": "tracked"
+      },
+      "reports/holdout/network_sensitivity.csv": {
+        "sha256": "72b293b0fb0805ba0a734d9161fe5b86878dea15c4cfe339f6639575332594a5",
+        "distribution": "tracked"
+      },
+      "reports/holdout/predictions.csv": {
+        "sha256": "1fcd8750a09541c2eed75e2013fcd8dfb8e3b5ebab392034ab25505c47a1943a",
+        "distribution": "local"
+      },
+      "reports/report.pdf": {
+        "sha256": "de133fa9b515ef081dca7ec0394ea7874b8961e3ba5f21817e5df71c52ec24e1",
+        "distribution": "tracked"
+      }
+    }
+  },
+  "execution": {
+    "git": {
+      "commit": null,
+      "tracked_files_clean": null
+    },
+    "environment": {
+      "python": "3.12.14",
+      "implementation": "CPython",
+      "system": "Linux",
+      "machine": "x86_64",
+      "packages": {
+        "joblib": "1.5.2",
+        "numpy": "2.2.6",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.15.3",
+        "threadpoolctl": "3.6.0"
+      },
+      "thread_pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "version": "0.3.29",
+          "num_threads": 1
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "version": "0.3.28",
+          "num_threads": 1
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "version": null,
+          "num_threads": 1
+        }
+      ]
+    },
+    "seconds": {
+      "verify_development_selection": 6.265,
+      "write_audit_and_development": 0.888,
+      "score_holdout": 0.405,
+      "build_publication": 0.044,
+      "total_before_manifest": 7.602
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Demo
+
+Generate one self-contained static page at `reports/demo/index.html` from frozen holdout predictions. Use a date selector, embedded data and a small client-side chart. Build it using `.venv/bin/python -m src.pipeline report --config configs/frozen.toml` and open the generated HTML file. To serve it over local HTTP, run `.venv/bin/python -m http.server 8765 --bind 127.0.0.1 --directory reports/demo` and open `http://127.0.0.1:8765/`. Serve precomputed data only. The generated viewer contains daily observations and stays local pending upstream redistribution review. The demo is a historical forecast viewer and uses no live service.
+
+Choose a target date in 2024–2025. Show the prior seven calendar days, the forecast from the frozen primary model, the persistence forecast and the observed target when available. Display the forecast origin, concentrations in µg/m³ and the reporting-station count at issuance, with a marker for missing input. Plot the seven past observations as history and the target forecast and actual as separate markers. For ineligible dates, display the exclusion reason. Keep text and chart labels in English.
+
+Generate the view from the same dated output used for evaluation. Verify an ordinary date, a winter event, and an ineligible date if any. Otherwise verify the unavailable-date state with a synthetic fixture. Check the timeline and values against the evaluation export and confirm the embedded data and attribution comply with source terms before distribution.

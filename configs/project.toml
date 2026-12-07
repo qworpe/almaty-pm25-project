@@ -1,0 +1,51 @@
+seed = 42
+
+[source]
+revision = "d1289a2c4b522677a9412add917ceb8e2e0a3310"
+requested_url = "https://raw.githubusercontent.com/qazybekb/AirDatakz-OpenData/main/almaty/daily/pm25.csv.gz"
+pinned_url = "https://raw.githubusercontent.com/qazybekb/AirDatakz-OpenData/d1289a2c4b522677a9412add917ceb8e2e0a3310/almaty/daily/pm25.csv.gz"
+sha256 = "3e778d780c64180ca32cf8583f8b42812ad46cb5fab2446bc7e8b196b1be132b"
+first_retrieved_utc = "2026-12-07T17:06:33Z"
+cache_path = "data/raw/almaty-daily-pm25.csv.gz"
+units = "µg/m³"
+timezone = "Asia/Almaty"
+license = "CC BY-NC 4.0 plus upstream terms"
+license_url = "https://github.com/qazybekb/AirDatakz-OpenData/blob/d1289a2c4b522677a9412add917ceb8e2e0a3310/README.md#license"
+
+[dates]
+development_end = 2023-12-31
+holdout_start = 2024-01-01
+holdout_end = 2025-12-31
+first_validation_year = 2020
+history_days = 7
+
+[claims]
+rows_through_holdout = 3204
+first_month = "2017-03"
+last_month = "2025-12"
+holdout_dates = 731
+
+[audit]
+output_dir = "reports"
+extreme_examples = 5
+
+[evaluation]
+information_policy = "retrospective_conditional_on_daily_aggregate_availability"
+who_guideline_ug_m3 = 15.0
+winter_quantile = 0.95
+output_dir = "reports/development"
+
+[ridge]
+alphas = [0.1, 1.0, 10.0, 100.0]
+
+[boosting]
+max_iter = 200
+learning_rates = [0.05, 0.1]
+max_leaf_nodes = [7, 15]
+min_samples_leaf = [15, 30]
+threads = 1
+
+[final_evaluation]
+worst_winter_days = 20
+winter_cases = 5
+output_dir = "reports/holdout"

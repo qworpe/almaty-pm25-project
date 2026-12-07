@@ -1,0 +1,74 @@
+Next-day PM2.5 in Almaty
+Can recent pollution history improve tomorrow's citywide forecast?
+@ Finding
+On the $holdout_years holdout, $primary_label reduced MAE from $reference_mae to $primary_mae µg/m³ versus persistence. This is a $overall_gain% relative reduction across $holdout_n paired forecasts.
+@ Research question
+Can the public daily pollution series improve a next-day forecast over carrying forward the most recent available value? The experiment also asks whether the same gain holds on the most polluted winter days, when lag-based forecasts can respond slowly to rising concentrations.
+@ Why a conditional forecast?
+The forecast is issued at the local date boundary. It assumes the daily city aggregate for the previous date was already available at that boundary. The model estimates the next daily city average. Its sampling unit is a calendar date, and the project is a non-commercial retrospective study.
+@ Winter in brief
+$winter_result
+On the $worst_n highest observed winter days, the primary forecast underpredicted on $primary_under dates compared with $reference_under for persistence. The overall improvement therefore coexists with larger misses in that part of the distribution.
+@source reports/holdout/metrics.json
+===
+Data and forecast origin
+An archived city aggregate with a changing monitoring network
+@ Daily measurements
+AirData.kz publishes a city daily mean of geographic cluster averages and a count of reporting stations. The source uses $timezone calendar dates. The pinned archive begins $archive_start. Through the end of the experiment the archive contains $project_rows observed dates, with $development_gaps missing dates in development. A valid target and complete prior history are required to score a date.
+@ Information available at origin
+The origin is the start of the local target date. PM2.5 and reporting counts through the preceding day are treated as observed under the retrospective availability assumption. Publication timestamps and historical vintages are absent. Realized concentrations and target-day station counts are used only for scoring and diagnostics.
+@ Annual reporting station counts
+!stations
+The station-count range and median are calculated from available counts. The archive covers part of its first calendar year. Changing counts can affect which locations contribute to the city value.
+@source reports/audit.json
+===
+Methods
+Chronological validation and one frozen holdout evaluation
+@ Calendar splits
+!timeline
+Validation used annual expanding folds from $first_validation through $last_validation. Preprocessing and fits used each fold's training data. The selected learned models were refit once on $training_n eligible development targets. Earlier observations can enter a later holdout history through that forecast's origin.
+@ Model families
+Persistence carries the latest daily value forward. The running mean averages the past $history_days calendar days and the weekly seasonal baseline uses the prior matching weekday. Ridge starts from the latest value, extends to recent history, then adds date features and station counts. Histogram gradient boosting uses the full history, calendar and station feature block. Weather was excluded because historical forecast coverage and time of availability could not be verified.
+@ Thresholds and success criteria
+The daily WHO reference is strictly above $who_threshold µg/m³. The winter high-event threshold is strictly above $winter_threshold µg/m³, the $winter_percentile percentile of eligible development winter concentrations. Development folds use thresholds from their own training windows. The primary criteria are overall MAE and winter high-event MAE versus persistence on matched targets. RMSE gives greater weight to large errors.
+@source configs/frozen.toml
+===
+Results
+Matched-date errors and daily exceedance detection
+@ Model comparison | Holdout MAE and RMSE in µg/m³
+!results
+@ Seasons | Primary Ridge versus persistence
+!seasons
+@ WHO daily reference | Primary Ridge versus persistence
+!events
+@ Development feature comparison
+On $development_n shared validation dates, the MAE sequence for latest value, history, calendar and station Ridge variants was $feature_maes µg/m³. Calendar and station features raised pooled MAE relative to the history-only variant. The holdout primary remained the preselected history-only Ridge.
+@source reports/development/model_selection.json
+@source reports/holdout/metrics.json
+===
+Winter errors and station sensitivity
+Errors on the highest winter days and on stable-count windows
+@ Highest observed winter days
+!worst
+Signed error is forecast minus observed. A negative mean indicates underprediction. The dates in this comparison are ranked by observed concentration and shared by every model.
+@ Frozen winter events and case panels
+$winter_result $case_result The local case table and panels are generated under reports/holdout/cases/.
+@ Station-count sensitivity
+Of $winter_n scored winter days, $network_known had known counts at both origin and target, and $network_changes had a count change. Across the holdout, $stable_n dates had a known constant count throughout the history and target window, including $stable_winter_n winter dates. On these winter dates, MAE was $stable_winter_primary for the primary and $stable_winter_reference µg/m³ for persistence. The small stable-count winter subset limits the comparison.
+A constant count can hide changes in station identity. The aggregate series cannot identify a causal contribution of the reporting network to forecast errors.
+@source reports/holdout/metrics.json
+@source reports/holdout/network_sensitivity.csv
+===
+Limitations and next steps
+What the forecast comparison establishes
+@ Retrospective availability
+The archived observations may reflect later corrections. Testing operational performance would require timestamped historical releases, corresponding station identities and the ability to reconstruct each forecast origin from its archived vintage.
+@ Evidence on severe days
+$winter_result The ranked highest-winter-day comparison still measures underprediction on these dates. A longer frozen-protocol evaluation with more qualifying events would improve precision on the severe-day question.
+@ Source and use
+AirData.kz provides the Almaty daily PM2.5 series under a CC BY-NC notice and upstream terms. The analysis is non-commercial. The PDF and repository summarize aggregate results. The historical date viewer and detailed cases are generated locally while upstream redistribution terms are being verified.
+@ Provenance and reproduction
+This document uses the generated audit, development comparison and holdout artifacts. Recreate the local viewer and report with the report command in the repository. The pinned archive revision is $source_revision.
+@link Source license and attribution|$source_license
+@source docs/DATA.md
+@source docs/EVALUATION.md
